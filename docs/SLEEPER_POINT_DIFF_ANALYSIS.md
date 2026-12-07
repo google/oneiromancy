@@ -1,16 +1,18 @@
 # Sleeper Point-Differential Study and Predictor Specification (2018-2026)
 
-- **Target metric:** Sleeper fantasy point gap ($\Delta P_{i,g} =
-  P_{i,g}^{\text{actual}} - P_{i,g}^{\text{proj}}$), defined as actual fantasy
-  points scored minus pre-game Sleeper projected points.
+- **Target metric:** Sleeper fantasy point gap
+  ($\Delta P_{i,g} = P_{i,g}^{\text{actual}} - P_{i,g}^{\text{proj}}$),
+  defined as actual fantasy points scored minus pre-game Sleeper projected
+  points.
 - **Sample scope:** 36.2k NFL regular-season starter-games across 152 weeks from
   2018 to 2026 (Table 2.1), with 100% birth-date coverage across offensive and
   kicking starters.
 - **Main finding:** None of the 194 tested rules clears multiple-testing checks
-  alone ($\min q = 0.29$). Combining rules by position ($\lambda_{\text{pos}} =
-  75$) produces a small positive spread on unseen 2023-2026 games: +0.37 pts
-  top-to-bottom fifth across all 25 predictors ($p = 0.039$) and +0.54 pts
-  top-to-bottom tenth on the 12-rule training-screened subset ($p = 0.025$).
+  alone ($\min q = 0.29$). Combining rules by position
+  ($\lambda_{\text{pos}} = 75$) produces a small positive spread on unseen
+  2023-2026 games: +0.37 pts top-to-bottom fifth across all 25 predictors
+  ($p = 0.039$) and +0.54 pts top-to-bottom tenth on the 12-rule
+  training-screened subset ($p = 0.025$).
 - **Application default:** Oneiromancy reports modifiers directly in fantasy
   points (`Base + Modifier = Projected`). By default, the app turns on the 11
   predictors that posted a positive fifth-spread (+0.08 to +0.28 pts) on unseen
@@ -40,16 +42,16 @@ $$\Delta P_{i,g}(w) = P_{i,g}^{\text{actual}}(w) - P_{i,g}^{\text{proj}}(w) = \l
 Offensive starters finish slightly below pre-game projections on average because
 mid-game injuries pull players off the field after kickoff without lowering
 their pre-game projection. Subtracting each position's average gap
-$\bar{\Delta}_{\text{pos}(i)}$ gives position-centered outcomes
-$\tilde{Y}_{i,g} = \Delta P_{i,g} - \bar{\Delta}_{\text{pos}(i)}$ so position
-mix does not distort astrological or calendar rules.
+$`\bar{\Delta}_{\text{pos}(i)}`$ gives position-centered outcomes
+$`\tilde{Y}_{i,g} = \Delta P_{i,g} - \bar{\Delta}_{\text{pos}(i)}`$ so
+position mix does not distort astrological or calendar rules.
 
 1. **Pulling small-sample flukes toward zero (Empirical Bayes shrinkage):**
-   Within rule $c$ 's eligible pool $E_c$ ($N = n_1 + n_0$), the raw gap between
+   Within rule $c$'s eligible pool $E_c$ ($N = n_1 + n_0$), the raw gap between
    matching games ($n_1$) and other games ($n_0$) is
-   $\hat{\delta}_c = \bar{\tilde{Y}}_{c} - \bar{\tilde{Y}}_{E_c \setminus c}$ .
-   Because rare alignments can swing wildly on a few games, shrinkage ($\kappa =
-   250$) pulls small-sample averages toward zero:
+   $`\hat{\delta}_c = \bar{\tilde{Y}}_{c} - \bar{\tilde{Y}}_{E_c \setminus c}`$.
+   Because rare alignments can swing wildly on a few games, shrinkage
+   ($\kappa = 250$) pulls small-sample averages toward zero:
 
 $$\tilde{\delta}_c = \left( \frac{n_1}{n_1 + \kappa} \right) \hat{\delta}_c$$
 
@@ -57,16 +59,16 @@ $$\tilde{\delta}_c = \left( \frac{n_1}{n_1 + \kappa} \right) \hat{\delta}_c$$
    in the same game (`gameId`), players on the same Sunday slate (`gameDate`),
    or games from one player's career (`playerId`) share linked outcomes instead
    of acting like independent coin flips. Grouping game gaps
-   $e_j = \tilde{Y}_j - \bar{\tilde{Y}}_{D_j}$ with weights $w_j = 1/n_1$ when
+   $`e_j = \tilde{Y}_j - \bar{\tilde{Y}}_{D_j}`$ with weights $w_j = 1/n_1$ when
    active and $w_j = -1/n_0$ when inactive across $G$ groups gives the clustered
    variance formula:
 
 $$\widehat{\text{Var}}_{\text{CR1}}(\hat{\delta}_c) = \frac{G}{G - 1} \cdot \frac{N - 1}{N - 2} \sum_{g=1}^{G} \left( \sum_{j \in g} w_j e_j \right)^2$$
 
 3. **Combining rules by position (regularized Ridge regression):** Given 0-or-1
-   rule flags $X \in \{0, 1\}^{N \times p}$ with historical trigger rates
+   rule flags $`X \in \{0, 1\}^{N \times p}`$ with historical trigger rates
    $\mu_k = \frac{1}{N}\sum_{i,g} X_{i,g,k}$ and centered flags
-   $\tilde{X}_{i,g,k} = X_{i,g,k} - \mu_k$ , position-specific weights solve:
+   $`\tilde{X}_{i,g,k} = X_{i,g,k} - \mu_k`$, position-specific weights solve:
 
 $$\hat{\beta} = \left( \tilde{X}^{\top} \tilde{X} + \lambda I_p \right)^{-1} \tilde{X}^{\top} \tilde{Y}, \qquad \widehat{\Delta P}_{\text{matchup}}(x) = \sum_{k \in S} \hat{\beta}_k (x_k - \mu_k)$$
 
@@ -76,12 +78,12 @@ to beat their Sleeper projection, and negative modifiers mark setups where they
 fell short.
 
 4. **Checking for luck across many rules (`BH-FDR` false-alarm rate):** Sorting
-   two-tailed $p$ -values $p_{(1)} \le p_{(2)} \le \dots \le p_{(m)}$ across all
-   $m = 194$ tested rules produces step-up $q$ -values:
+   two-tailed $p$-values $p_{(1)} \le p_{(2)} \le \dots \le p_{(m)}$ across all
+   $m = 194$ tested rules produces step-up $q$-values:
 
-$$q_{(k)} = \min_{j \ge k} \left( \frac{m}{j}\, p_{(j)} \right)$$
+$$q_{(k)} = \min_{j \ge k} \left( \frac{m}{j}\thinspace p_{(j)} \right)$$
 
-While a single $p$ -value asks how surprising one rule looks on its own,
+While a single $p$-value asks how surprising one rule looks on its own,
 $q_{(k)}$ estimates what share of accepted rules up to rank $k$ are likely
 random flukes.
 
@@ -109,9 +111,9 @@ artifacts and selection bias:
    time on 4-starter units versus 29.0% of the time on 7-starter units, which
    acts as a proxy for injury-depleted offenses. Measuring the unordered share
    of starter pairs that share a birth element keeps the uniform baseline at
-   0.25 for any lineup size $N \ge 2$ :
+   0.25 for any lineup size $N \ge 2$:
 
-$$H_{\text{pairs}} = \frac{\sum_{e \in \{\text{Fire, Earth, Air, Water}\}} c_e (c_e - 1)}{N(N - 1)}, \qquad \mathbb{E}_{\text{uniform}}[H_{\text{pairs}}] = \frac{1}{4} = 0.25 \quad \forall N \ge 2$$
+$$H_{\text{pairs}} = \frac{\sum_{e \in \lbrace\text{Fire, Earth, Air, Water}\rbrace} c_e (c_e - 1)}{N(N - 1)}, \qquad \mathbb{E}_{\text{uniform}}[H_{\text{pairs}}] = \frac{1}{4} = 0.25 \quad \forall N \ge 2$$
 
 ### 2.1 Sleeper Positional Baselines (1.0 PPR 2018-2026)
 
@@ -145,21 +147,21 @@ is split by year:
 
 - **Training split (2018-2022, 20.6k games):** Used to fit per-position weights
   and screen candidate rules ($\lvert t_{\text{train}}\rvert \ge 1.96$,
-  $n_{\text{train}} \ge 100$ ) without peeking at post-2022 outcomes.
+  $n_{\text{train}} \ge 100$) without peeking at post-2022 outcomes.
 - **Unseen test split (2023-2026, 15.5k games):** Scored with frozen 2018-2022
   weights. Holdout results report `Q5 - Q1` (how much better the top fifth of
   calls scored than the bottom fifth, shown as `pts edge` in the app),
-  `D10 - D1` (top tenth minus bottom tenth), correlation $r$ , $t$ -statistic,
+  `D10 - D1` (top tenth minus bottom tenth), correlation $r$, $t$-statistic,
   and calibration slope ($1.00$ means 1-to-1 scale, $0.00$ means flat noise, and
   negative slopes mean the rule flipped direction).
 
 ### 2.4 Multiple-Testing Adjustment
 
 Even if all 194 rules had zero real connection to NFL scoring, testing 194 rules
-at a 5% cutoff would still turn up about 9.7 apparent hits by chance ($0.05
-\times 194$). Adjusting across all 194 rules gives a lowest false-alarm rate of
-$q = 0.29$ , so no single rule stands on its own without small-sample shrinkage
-and unseen 2023-2026 testing.
+at a 5% cutoff would still turn up about 9.7 apparent hits by chance
+($0.05 \times 194$). Adjusting across all 194 rules gives a lowest false-alarm
+rate of $q = 0.29$, so no single rule stands on its own without small-sample
+shrinkage and unseen 2023-2026 testing.
 
 ### 2.5 Confounding Paths and Within-Player Demeaning
 
@@ -175,7 +177,7 @@ pattern in Sleeper projections, not that planets move footballs. Four real-world
 overlap paths show up in the audit:
 
 1. **Player age cycles:** Saturn's 29.5-year return
-   (`SATURN_RETURN_WINDOW_AGE27P`, $-0.26$ pts shrunk, $p = 0.0071$ ) activates
+   (`SATURN_RETURN_WINDOW_AGE27P`, $-0.26$ pts shrunk, $p = 0.0071$) activates
    for players aged 27 to 32 and tracks the NFL aging curve. At the younger end,
    12th-house Annual Profections at age 23 ($+0.12$ pts) overlap second- and
    third-year breakouts.
@@ -186,7 +188,7 @@ overlap paths show up in the audit:
 3. **Late-season calendar timing:** Fixed solar Sabbat dates (such as Yule near
    the late-December solstice versus Mabon near the September equinox) overlap
    winter weather and late-season roster wear.
-4. **Fixed birth traits versus `Within-Player` $\Delta$ :** Birth-chart traits
+4. **Fixed birth traits versus `Within-Player` $\Delta$:** Birth-chart traits
    stay fixed across a player's career (`STAR_NATAL_ALGOL_SCHEAT_HAZARD` at
    $+0.42$ pts shrunk, `TAROT_EARTH_ARCHETYPE` at $-0.22$ pts). Subtracting each
    player's career average gap sets fixed birth traits to 0.000 and checks
@@ -204,7 +206,7 @@ metrics for each standalone predictor ($\lambda_{\text{pos}} = 50$, where
 `OOS Q5 - Q1 Spread` matches the `pts edge` badge in the app) and for
 multi-predictor ensembles ($\lambda_{\text{pos}} = 75$).
 
-| Predictor (`systemId`) | App Default | Cluster Unit | Conds | Min Cluster $p$ | Min BH-FDR $q$ | Max $\lvert\tilde{\delta}_c\rvert$ (Pts) | 2023-2026 OOS $r$ | OOS $t$-Stat | OOS Q5 - Q1 Spread |
+| Predictor (`systemId`) | App Default | Cluster Unit | Conds | Min Cluster $p$ | Min BH-FDR $q$ | Max $`\lvert\tilde{\delta}_c\rvert`$ (Pts) | 2023-2026 OOS $r$ | OOS $t$-Stat | OOS Q5 - Q1 Spread |
 | :--- | :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Team Elemental Harmony (`team_synergy`) | On | `gameId` | 11 | 0.0015 | 0.2904 | 0.312 | +0.0118 | +1.47 | +0.28 pts |
 | Western Elemental Matchup (`elemental_matchup`) | On | `gameId` | 24 | 0.0267 | 0.5176 | 0.344 | +0.0086 | +1.07 | +0.21 pts |
@@ -243,8 +245,8 @@ multi-predictor ensembles ($\lambda_{\text{pos}} = 75$).
 Quarterbacks (`SD` = 7.5 pts) and wide receivers (`SD` = 7.4 pts) swing further
 from week to week than kickers (`SD` = 4.6 pts). Fitting one pooled model across
 all positions pulls quarterback and receiver modifiers down toward kicker scale,
-so `POSITIONAL_RIDGE_MODELS` fits separate weights for `QB` , `RB` , `WR` , `TE`
-, `K` , and `DEF` ($\lambda_{\text{pos}} = 75$). Across all 25 predictors,
+so `POSITIONAL_RIDGE_MODELS` fits separate weights for `QB`, `RB`, `WR`, `TE`,
+`K`, and `DEF` ($\lambda_{\text{pos}} = 75$). Across all 25 predictors,
 per-position modifiers span -5.10 to +5.91 pts for quarterbacks and -4.17 to
 +4.50 pts for wide receivers.
 
@@ -255,9 +257,9 @@ across all 6 categories) that posted a positive standalone `Q5 - Q1` spread
 (+0.08 to +0.28 pts) on unseen 2023-2026 games, and starts the remaining 14
 predictors (+0.02 down to -0.35 pts) turned off as opt-in toggles. Because that
 default filter uses 2023-2026 spreads to spare users negative-edge predictors,
-strict out-of-sample generalization is judged on all 25 predictors combined ($p
-= 0.039$), the 12-rule 2018-2022 training-screened subset ($p = 0.025$), and the
-pre-specified 8-predictor subset ($p = 0.045$).
+strict out-of-sample generalization is judged on all 25 predictors combined
+($p = 0.039$), the 12-rule 2018-2022 training-screened subset ($p = 0.025$),
+and the pre-specified 8-predictor subset ($p = 0.045$).
 
 | Category (`categoryId`) | Underlying Input | Default On (11 Predictors) | Default Off (14 Predictors) |
 | :--- | :--- | :--- | :--- |
@@ -277,7 +279,7 @@ pre-specified 8-predictor subset ($p = 0.045$).
 Table 4.1 reports realized 2023-2026 fantasy point differentials across
 predicted tenths (`D1` lowest to `D10` highest) for the 12-rule model screened
 solely on 2018-2022 training data ($\lvert t_{\text{train}}\rvert \ge 1.96$,
-$n_{\text{train}} \ge 100$ , calibration slope $0.30$ ).
+$n_{\text{train}} \ge 100$, calibration slope $0.30$).
 
 | OOS Decile (2023-2026) | Player-Games ($n$) | Ex-Ante Predicted $\Delta$ (Pts) | Realized Pos-Adj $\Delta$ (Pts) | Realized Raw `Actual - Proj` | 95% CI (Pts) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -333,9 +335,9 @@ week-to-week transits from static birth traits and age or stadium proxies.
 | **Water Offense** | +0.34 (raw +0.38, $n=2482$, $t=+2.2$) | +0.20 (raw +0.23, $n=1847$, $t=+1.2$) | +0.19 (raw +0.22, $n=1591$, $t=+1.1$) | -0.30 (raw -0.35, $n=1565$, $t=-1.6$) |
 
 Water offenses facing Fire offenses post the largest positive cell in Table 5.1
-(+0.34 pts shrunk, $t_{\text{cl}} = +2.22$ , unadjusted $p = 0.027$ ), while
+(+0.34 pts shrunk, $t_{\text{cl}} = +2.22$, unadjusted $p = 0.027$), while
 Water-versus-Water mirror games post the lowest (-0.30 pts shrunk). Across all
-16 cells tested together, the minimum false-discovery rate is $q = 0.43$ ,
+16 cells tested together, the minimum false-discovery rate is $q = 0.43$,
 consistent with modest cell effects that need shrinkage.
 
 ## 6. Cross-Team Elemental Harmony Regimes
@@ -343,7 +345,7 @@ consistent with modest cell effects that need shrinkage.
 ![6x4 Positional Cross-Team Harmony Matrix](./charts/synergy_positional_regimes.svg)
 
 Using pairwise elemental cohesion ($H_{\text{pairs}} > 0.25$) or
-quarterback-to-receiver compatible element majority ($> 50\%$) to mark a
+quarterback-to-receiver compatible element majority ($`> 50\%`$) to mark a
 high-harmony unit, each matchup falls into one of four regimes: `DOMINANCE`
 (high-harmony offense vs. mismatched opponent), `SHOOTOUT` (both high harmony),
 `DEFICIT` (mismatched offense vs. high-harmony opponent), or `SLUGFEST` (both
@@ -359,8 +361,8 @@ mismatched).
 | `DEF` | +0.05 ($n=1,134$, $t=+0.28$) | +0.02 ($n=1,400$, $t=+0.13$) | -0.05 ($n=1,121$, $t=-0.29$) | -0.02 ($n=840$, $t=-0.14$) |
 
 Across offensive and kicking starters ($n_{\text{dom}} = 8,014$ vs.
-$n_{\text{def}} = 7,906$ ), `DOMINANCE` trails `DEFICIT` by -0.42 pts per game
-($\text{CR1 SE} = 0.11$, $t_{\text{cl}} = -3.73$ , $p = 0.0002$ ), running
+$n_{\text{def}} = 7,906$), `DOMINANCE` trails `DEFICIT` by -0.42 pts per game
+($\text{CR1 SE} = 0.11$, $t_{\text{cl}} = -3.73$, $p = 0.0002$), running
 opposite the intuition that birth-sign cohesion helps an offense beat
 projections.
 
@@ -396,7 +398,7 @@ transits.
 
 Tests whether offenses whose starters share compatible Fire, Earth, Air, or
 Water birth signs beat projections more often than mismatched lineups. (Default
-on; clustered by `gameId` .)
+on; clustered by `gameId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -416,7 +418,7 @@ on; clustered by `gameId` .)
 
 Compares a player's birth element with their quarterback, the current zodiac
 season, and the opposing offense's main element. (Default on; clustered by
-`gameId` .)
+`gameId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -449,7 +451,7 @@ season, and the opposing offense's main element. (Default on; clustered by
 
 Looks at birth-chart Mars and Jupiter alignments, friendly planet links between
 a quarterback and receiver, and game-day Mars sparks. (Default on; clustered by
-`gameId` .)
+`gameId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -464,7 +466,7 @@ a quarterback and receiver, and game-day Mars sparks. (Default on; clustered by
 
 Tracks how players perform near their birthday, during full or new moons, and
 when the Moon swings closest to or farthest from Earth. (Default on; clustered
-by `gameDate` .)
+by `gameDate`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -484,7 +486,7 @@ by `gameDate` .)
 
 Tests games played near Samhain, the autumn equinox, the winter solstice, dark
 moons, eclipse windows, and the 13th day of the month. (Default off; clustered
-by `gameDate` .)
+by `gameDate`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -499,7 +501,7 @@ by `gameDate` .)
 
 Builds a traditional 15-part medieval shield chart for the game to see whether
 fortune or obstacle figures land in the judge spot. (Default off; clustered by
-`gameId` .)
+`gameId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -514,7 +516,7 @@ fortune or obstacle figures land in the judge spot. (Default off; clustered by
 
 Pairs each player's birth rune and Celtic tree month with the rune and tree
 ruling game day to spot favorable or stormy draws. (Default off; clustered by
-`playerId` .)
+`playerId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -530,7 +532,7 @@ ruling game day to spot favorable or stormy draws. (Default off; clustered by
 
 Maps player names and birthdays onto the ten spheres and three pillars of the
 Tree of Life to test whether shared pillars help teammates click. (Default off;
-clustered by `playerId` .)
+clustered by `playerId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -545,7 +547,7 @@ clustered by `playerId` .)
 
 Uses traditional Indian star-based astrology to track which of the 27 Moon
 mansions a player was born under and where the Moon sits at kickoff. (Default
-off; clustered by `gameDate` .)
+off; clustered by `gameDate`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -560,7 +562,7 @@ off; clustered by `gameDate` .)
 
 Casts a sky chart for the stadium at kickoff to compare the planet ruling the
 home team against the planet ruling the visitors. (Default off; clustered by
-`gameId` .)
+`gameId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -575,8 +577,8 @@ home team against the planet ruling the visitors. (Default off; clustered by
 ### 8.11 Year-for-a-Day Aging Chart (`secondary_progressions`)
 
 Moves a player's birth chart forward one day for each year of age to spot
-multi-year hot streaks and sign changes. (Default off; clustered by `playerId`
-.)
+multi-year hot streaks and sign changes. (Default off; clustered by
+`playerId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -591,7 +593,7 @@ multi-year hot streaks and sign changes. (Default off; clustered by `playerId`
 
 Checks whether game-day planets cross the halfway mark between a player's birth
 Sun, Mars, Jupiter, or Saturn, plus eclipse weeks. (Default off; clustered by
-`gameDate` .)
+`gameDate`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -607,7 +609,7 @@ Sun, Mars, Jupiter, or Saturn, plus eclipse weeks. (Default off; clustered by
 
 Assigns a different zodiac house and ruling planet to each birthday age (21, 22,
 23, and so on) and checks how that planet is doing on game day. (Default on;
-clustered by `playerId` .)
+clustered by `playerId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -623,7 +625,7 @@ clustered by `playerId` .)
 
 Checks the 28 medieval Arabic Moon stations, the traditional Lot of Victory
 point, and whether a player's chart favors daytime or prime-time night games.
-(Default off; clustered by `gameId` .)
+(Default off; clustered by `gameId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -638,7 +640,7 @@ point, and whether a player's chart favors daytime or prime-time night games.
 
 Checks whether a player's birth planets or the game-day Moon line up with famous
 bright stars like Regulus, Sirius, Spica, or Algol. (Default off; clustered by
-`gameDate` .)
+`gameDate`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -652,7 +654,7 @@ bright stars like Regulus, Sirius, Spica, or Algol. (Default off; clustered by
 
 Splits each zodiac sign into three 10-day slices (36 total), checking planetary
 slice rulers and whether starter, steady, or adaptable signs sync with their QB.
-(Default on; clustered by `playerId` .)
+(Default on; clustered by `playerId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -668,7 +670,7 @@ slice rulers and whether starter, steady, or adaptable signs sync with their QB.
 
 Uses the 60-day Chinese calendar and 12 zodiac animals to test whether game day
 feeds or clashes with a player's birth element and animal sign. (Default on;
-clustered by `gameDate` .)
+clustered by `gameDate`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -687,7 +689,7 @@ clustered by `gameDate` .)
 
 Tracks the traditional 6-day Japanese calendar (such as all-day lucky Taian vs.
 unlucky Butsumetsu) and two-day off-balance windows. (Default off; clustered by
-`gameDate` .)
+`gameDate`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -703,7 +705,7 @@ unlucky Butsumetsu) and two-day off-balance windows. (Default off; clustered by
 
 Checks whether an away team's travel direction suits a player's birth compass
 group and how newer stadiums compare with older venues in Feng Shui eras.
-(Default on; clustered by `gameId` .)
+(Default on; clustered by `gameId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -718,7 +720,7 @@ group and how newer stadiums compare with older venues in Feng Shui eras.
 
 Tracks inner-planet retrogrades (Mercury, Venus, or Mars), 12-year Jupiter
 returns, age-27-to-32 Saturn returns, and whether game day's ruling planet
-matches a player's sign. (Default on; clustered by `gameDate` .)
+matches a player's sign. (Default on; clustered by `gameDate`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -736,7 +738,7 @@ matches a player's sign. (Default on; clustered by `gameDate` .)
 
 Follows the 260-day Mayan calendar (13 tones paired with 20 day signs) to spot
 birthday sign repeats, ally days, and rival quarterback clashes. (Default on;
-clustered by `gameDate` .)
+clustered by `gameDate`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -752,7 +754,7 @@ clustered by `gameDate` .)
 
 Uses an ancient Greek gladiator table that turns player and opponent names into
 numbers from 1 to 9 to predict head-to-head winners. (Default off; clustered by
-`gameId` .)
+`gameId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -766,7 +768,7 @@ numbers from 1 to 9 to predict head-to-head winners. (Default off; clustered by
 
 Counts days since birth along classic 23-day physical, 28-day emotional, and
 33-day mental waves to spot high points, low points, and crossover days.
-(Default off; clustered by `playerId` .)
+(Default off; clustered by `playerId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -784,7 +786,7 @@ Counts days since birth along classic 23-day physical, 28-day emotional, and
 
 Adds up the digits of a player's birthday into a single Life Path number (plus
 master numbers 11, 22, and 33) and checks if it matches their jersey or game
-date. (Default on; clustered by `playerId` .)
+date. (Default on; clustered by `playerId`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -798,7 +800,7 @@ date. (Default on; clustered by `playerId` .)
 
 Pairs each player's birth Tarot card element with a weekly I-Ching reading to
 see whether favorable readings line up with bigger games. (Default off;
-clustered by `gameDate` .)
+clustered by `gameDate`.)
 
 | Condition ID | Plain-English Rule Label | $n$ | Pos-Adj $\Delta$ | Within-Player $\Delta$ | EB Shrunk $\Delta$ | CR1 SE | $t_{\text{cl}}$ | $p$-Value | BH-FDR $q$ | Train $\Delta$ (18-22) | OOS $\Delta$ (23-26) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -814,7 +816,7 @@ clustered by `gameDate` .)
 ## 9. Scoring Format Sensitivity Audit
 
 Because each historical game stores raw projected and actual stat dictionaries
-(`projStats` and `actualStats` ), rule differentials re-score directly across
+(`projStats` and `actualStats`), rule differentials re-score directly across
 custom league formats and preserve consistent signs across PPR, Half-PPR,
 Standard, and 6-point passing touchdown leagues (Table 9).
 
@@ -845,7 +847,7 @@ loading the historical dataset.
 `evaluatePlayerPointDiff` powers the Oneiromancy UI and defaults to
 `DEFAULT_ENABLED_PREDICTOR_SYSTEM_IDS` (the 11 positive-edge predictors across
 all 6 categories), selecting each player's position-specific model from
-`POSITIONAL_RIDGE_MODELS` . Low-level `predictPlayerGamePointDiff` also supports
+`POSITIONAL_RIDGE_MODELS`. Low-level `predictPlayerGamePointDiff` also supports
 scoring all 25 predictors, the 12-rule training-screened subset, or any custom
 predictor list:
 

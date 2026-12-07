@@ -329,4 +329,467 @@ describe('Tier 0: Architectural Invariants & Leakage Verification', () => {
       assert.equal(config.experimental?.allowedDevOrigins, undefined, 'allowedDevOrigins must not be under experimental');
     });
   });
+
+  // 8. Invariant: Analysis Doc Math Integrity & Untruncated SVG Chart Labels
+  describe('Invariant 8: Analysis Doc Math & SVG Chart Label Integrity', () => {
+    const ASCII_PUNCT = new Set('!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~');
+    const STRAY_SPACE_CHARS = new Set(['.', ',', ';', ':', ')', ']', "'", '?', '!']);
+
+    function isEscapedAt(str, idx) {
+      let backslashes = 0;
+      for (let k = idx - 1; k >= 0 && str[k] === '\\'; k--) {
+        backslashes++;
+      }
+      return backslashes % 2 === 1;
+    }
+
+    function scanMarkdownMathAndCode(markdown) {
+      const mathSpans = [];
+      const codeSpans = [];
+      const n = markdown.length;
+      let i = 0;
+
+      while (i < n) {
+        if ((i === 0 || markdown[i - 1] === '\n') && (markdown.startsWith('```', i) || markdown.startsWith('   ```', i))) {
+          const lineEnd = markdown.indexOf('\n', i);
+          if (lineEnd === -1) break;
+          const fenceIndent = markdown.startsWith('   ```', i) ? '   ```' : '```';
+          const closeIdx = markdown.indexOf('\n' + fenceIndent, lineEnd);
+          if (closeIdx === -1) break;
+          const afterFence = markdown.indexOf('\n', closeIdx + 1);
+          i = afterFence === -1 ? n : afterFence + 1;
+          continue;
+        }
+
+        if (markdown[i] === '`') {
+          const isBacktickMath = i > 0 && markdown[i - 1] === '$' && !isEscapedAt(markdown, i - 1);
+          let btLen = 0;
+          while (i + btLen < n && markdown[i + btLen] === '`') btLen++;
+          if (!isBacktickMath) {
+            let search = i + btLen;
+            let matchedStart = -1;
+            while (search < n) {
+              const cand = markdown.indexOf('`'.repeat(btLen), search);
+              if (cand === -1) break;
+              let endRun = cand + btLen;
+              while (endRun < n && markdown[endRun] === '`') endRun++;
+              if (endRun - cand === btLen) {
+                matchedStart = cand;
+                break;
+              }
+              search = endRun;
+            }
+            if (matchedStart !== -1) {
+              codeSpans.push({
+                start: i,
+                end: matchedStart + btLen,
+                inner: markdown.slice(i + btLen, matchedStart),
+              });
+              i = matchedStart + btLen;
+              continue;
+            }
+          }
+          i += btLen;
+          continue;
+        }
+
+        if (markdown.startsWith('$$', i) && !isEscapedAt(markdown, i)) {
+          const closeDisplay = markdown.indexOf('$$', i + 2);
+          if (closeDisplay !== -1) {
+            mathSpans.push({
+              kind: 'display',
+              start: i,
+              end: closeDisplay + 2,
+              inner: markdown.slice(i + 2, closeDisplay),
+            });
+            i = closeDisplay + 2;
+            continue;
+          }
+        }
+
+        if (markdown[i] === '$' && !isEscapedAt(markdown, i)) {
+          if (i + 1 < n && markdown[i + 1] === '`') {
+            const closeBtMath = markdown.indexOf('`$', i + 2);
+            if (closeBtMath !== -1) {
+              mathSpans.push({
+                kind: 'inline_bt',
+                start: i,
+                end: closeBtMath + 2,
+                inner: markdown.slice(i + 2, closeBtMath),
+              });
+              i = closeBtMath + 2;
+              continue;
+            }
+          }
+          let j = i + 1;
+          let found = false;
+          while (j < n) {
+            const nextD = markdown.indexOf('$', j);
+            if (nextD === -1) break;
+            if (!isEscapedAt(markdown, nextD)) {
+              mathSpans.push({
+                kind: 'inline',
+                start: i,
+                end: nextD + 1,
+                inner: markdown.slice(i + 1, nextD),
+              });
+              i = nextD + 1;
+              found = true;
+              break;
+            }
+            j = nextD + 1;
+          }
+          if (found) continue;
+        }
+        i += 1;
+      }
+      return { mathSpans, codeSpans };
+    }
+
+    function hasStrayTrailingSpace(text, endIdx) {
+      let j = endIdx;
+      while (j < text.length && (text[j] === ' ' || text[j] === '\t' || text[j] === '\n')) {
+        j++;
+      }
+      if (j === endIdx || j >= text.length) return false;
+      const ch = text[j];
+      if (STRAY_SPACE_CHARS.has(ch)) return true;
+      if (ch === '-' && j + 1 < text.length && text[j + 1] >= 'a' && text[j + 1] <= 'z') {
+        if (text[endIdx] === ' ' && endIdx + 1 === j) return true;
+        if (text[endIdx] === '\n') return true;
+      }
+      return false;
+    }
+
+    function extractSvgTexts(svgXml) {
+      const texts = [];
+      let pos = 0;
+      while (pos < svgXml.length) {
+        const openStart = svgXml.indexOf('<text', pos);
+        if (openStart === -1) break;
+        const openEnd = svgXml.indexOf('>', openStart);
+        if (openEnd === -1) break;
+        const closeStart = svgXml.indexOf('</text>', openEnd + 1);
+        if (closeStart === -1) break;
+        const openTag = svgXml.slice(openStart, openEnd + 1);
+        const innerXml = svgXml.slice(openEnd + 1, closeStart);
+        const rawParts = [];
+        let inTag = false;
+        let hasContent = false;
+        let lastWasSpace = false;
+        for (let k = 0; k < innerXml.length; k++) {
+          const ch = innerXml[k];
+          if (ch === '<') {
+            inTag = true;
+            if (hasContent && !lastWasSpace) {
+              rawParts.push(' ');
+              lastWasSpace = true;
+            }
+          } else if (ch === '>') {
+            inTag = false;
+          } else if (!inTag) {
+            rawParts.push(ch);
+            hasContent = true;
+            lastWasSpace = ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r';
+          }
+        }
+        const decoded = rawParts
+          .join('')
+          .replaceAll('&lt;', '<')
+          .replaceAll('&gt;', '>')
+          .replaceAll('&amp;', '&');
+        const normParts = [];
+        let prevSpace = true;
+        for (let k = 0; k < decoded.length; k++) {
+          const ch = decoded[k];
+          const isWs = ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r';
+          if (isWs) {
+            if (!prevSpace) {
+              normParts.push(' ');
+              prevSpace = true;
+            }
+          } else {
+            normParts.push(ch);
+            prevSpace = false;
+          }
+        }
+        const normalized = normParts.join('').trim();
+        let fontSize = null;
+        const fsMarker = 'font-size="';
+        const fsIdx = openTag.indexOf(fsMarker);
+        if (fsIdx !== -1) {
+          const fsEnd = openTag.indexOf('"', fsIdx + fsMarker.length);
+          if (fsEnd !== -1) {
+            fontSize = Number(openTag.slice(fsIdx + fsMarker.length, fsEnd));
+          }
+        }
+        texts.push({ openTag, innerXml, text: normalized, fontSize });
+        pos = closeStart + '</text>'.length;
+      }
+      return texts;
+    }
+
+    function srgbLum(r, g, b) {
+      const lin = (c) => {
+        const s = c / 255;
+        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    }
+
+    function contrastRatio(lum1, lum2) {
+      const a = Math.max(lum1, lum2);
+      const b = Math.min(lum1, lum2);
+      return (a + 0.05) / (b + 0.05);
+    }
+
+    function parseHexRgb(hex) {
+      if (hex.length !== 7 || hex[0] !== '#') return null;
+      return [
+        Number.parseInt(hex.slice(1, 3), 16),
+        Number.parseInt(hex.slice(3, 5), 16),
+        Number.parseInt(hex.slice(5, 7), 16),
+      ];
+    }
+
+    it('8.1 SLEEPER_POINT_DIFF_ANALYSIS.md has zero multiline inline math, CommonMark emphasis/escape hazards, indented fenced math blocks, or stray punctuation spaces', () => {
+      const mdPath = path.join(clientRoot, 'docs/SLEEPER_POINT_DIFF_ANALYSIS.md');
+      const md = fs.readFileSync(mdPath, 'utf8');
+      const { mathSpans, codeSpans } = scanMarkdownMathAndCode(md);
+
+      assert.ok(mathSpans.length >= 500, `Expected >= 500 math spans, found ${mathSpans.length}`);
+
+      for (const span of mathSpans) {
+        if (span.kind === 'inline') {
+          assert.ok(!span.inner.includes('\n'), `Multiline inline math span found: $${span.inner}$`);
+          for (let k = 0; k < span.inner.length; k++) {
+            const ch = span.inner[k];
+            if (ch === '*') {
+              assert.fail(`Unguarded asterisk emphasis hazard in inline math: $${span.inner}$`);
+            }
+            if (ch === '_') {
+              const prev = k === 0 ? ' ' : span.inner[k - 1];
+              const isWs = prev === ' ' || prev === '\t' || prev === '\n';
+              assert.ok(
+                !isWs && !ASCII_PUNCT.has(prev),
+                `Unguarded underscore hazard in inline math: $${span.inner}$`
+              );
+            }
+          }
+        }
+        if (span.kind === 'inline' || span.kind === 'display') {
+          for (let k = 0; k + 1 < span.inner.length; k++) {
+            if (span.inner[k] === '\\' && ASCII_PUNCT.has(span.inner[k + 1])) {
+              assert.fail(
+                `Unguarded CommonMark backslash escape \\${span.inner[k + 1]} in ${span.kind} math: ${span.inner}`
+              );
+            }
+          }
+        }
+        if (span.kind === 'inline' || span.kind === 'inline_bt') {
+          const snippet = md.slice(span.start, Math.min(md.length, span.end + 12));
+          assert.ok(
+            !hasStrayTrailingSpace(md, span.end),
+            `Stray space after inline math before punctuation/hyphen: ${JSON.stringify(snippet)}`
+          );
+        }
+      }
+
+      for (const cSpan of codeSpans) {
+        const snippet = md.slice(cSpan.start, Math.min(md.length, cSpan.end + 12));
+        assert.ok(
+          !hasStrayTrailingSpace(md, cSpan.end),
+          `Stray space after inline code before punctuation/hyphen: ${JSON.stringify(snippet)}`
+        );
+      }
+
+      // Indented fenced `math` blocks inside list items break GitHub's GFM enricher into <pre lang="math"> boxes.
+      const docLines = md.split('\n');
+      for (let ln = 0; ln < docLines.length; ln++) {
+        assert.ok(
+          !/^\s+```math/.test(docLines[ln]),
+          `Indented fenced math block fails GitHub math-renderer inside list items at line ${ln + 1}: ${docLines[ln]}`
+        );
+      }
+    });
+
+    it('8.2 SVG charts preserve 980px viewBox, restore all 19 truncated labels cleanly, maintain readable font sizes, and meet WCAG 4.5:1 contrast', () => {
+      const chartFiles = [
+        'system_forest_plot.svg',
+        'ancient_mystical_systems.svg',
+        'elemental_4x4_heatmap.svg',
+        'oos_calibration_curve.svg',
+        'synergy_positional_regimes.svg',
+      ];
+      for (const file of chartFiles) {
+        const xml = fs.readFileSync(path.join(clientRoot, 'docs/charts', file), 'utf8');
+        assert.ok(xml.includes('viewBox="0 0 980 '), `${file} viewBox width must stay 980`);
+        assert.ok(xml.includes('</svg>'), `${file} must close </svg>`);
+
+        const lines = xml.split('\n');
+        let cellCenterX = null;
+        let cellYTop = null;
+        let cellYBot = null;
+        let cellLum = null;
+        let zebraBottom = null;
+        for (let idx = 0; idx < lines.length; idx++) {
+          const line = lines[idx];
+          const cellStart = line.indexOf('fill="rgb(');
+          if (line.startsWith('<rect ') && cellStart !== -1) {
+            const xM = line.match(/<rect x="(\d+)" y="([\d.]+)" width="(\d+)" height="([\d.]+)"/);
+            const rgbM = line.slice(cellStart).match(/^fill="rgb\((\d+),(\d+),(\d+)\)"/);
+            if (xM && rgbM) {
+              cellCenterX = Number(xM[1]) + Number(xM[3]) / 2;
+              cellYTop = Number(xM[2]);
+              cellYBot = cellYTop + Number(xM[4]);
+              cellLum = srgbLum(Number(rgbM[1]), Number(rgbM[2]), Number(rgbM[3]));
+            } else {
+              cellCenterX = null;
+              cellYTop = null;
+              cellYBot = null;
+              cellLum = null;
+            }
+            continue;
+          }
+          if (file === 'system_forest_plot.svg' && line.startsWith('<rect x="20"') && line.includes('fill="#f8fafc"')) {
+            cellCenterX = null;
+            cellYTop = null;
+            cellYBot = null;
+            cellLum = null;
+            const ym = line.match(/y="([\d.]+)"[^>]*height="([\d.]+)"/);
+            if (ym) zebraBottom = Number(ym[1]) + Number(ym[2]);
+            continue;
+          }
+          if (line.startsWith('<text ')) {
+            let bgLum = srgbLum(255, 255, 255);
+            const xm = line.match(/\bx="([\d.]+)"/);
+            const ym = line.match(/\by="([\d.]+)"/);
+            if (
+              cellCenterX !== null &&
+              line.includes('text-anchor="middle"') &&
+              xm &&
+              Math.abs(Number(xm[1]) - cellCenterX) < 1 &&
+              ym &&
+              Number(ym[1]) >= cellYTop &&
+              Number(ym[1]) <= cellYBot
+            ) {
+              bgLum = cellLum;
+            } else {
+              cellCenterX = null;
+              cellYTop = null;
+              cellYBot = null;
+              cellLum = null;
+              if (zebraBottom !== null && ym && Number(ym[1]) <= zebraBottom + 8) {
+                bgLum = srgbLum(248, 250, 252);
+              }
+            }
+            const fills = line.match(/fill="#[0-9a-fA-F]{6}"/g) || [];
+            for (const f of fills) {
+              const rgb = parseHexRgb(f.slice(6, -1));
+              if (rgb) {
+                const ratio = contrastRatio(srgbLum(rgb[0], rgb[1], rgb[2]), bgLum);
+                assert.ok(ratio >= 4.5, `${file}:${idx + 1} contrast ${ratio.toFixed(2)}:1 < 4.5:1 for ${f}`);
+              }
+            }
+          } else {
+            cellCenterX = null;
+            cellYTop = null;
+            cellYBot = null;
+            cellLum = null;
+          }
+        }
+      }
+
+      const forestXml = fs.readFileSync(path.join(clientRoot, 'docs/charts/system_forest_plot.svg'), 'utf8');
+      const forestTexts = extractSvgTexts(forestXml);
+      const forestStrings = forestTexts.map((t) => t.text);
+
+      const expectedForestLabels = [
+        'Natal Sun or Mars Conjunct Malefic Fixed Star Algol or Scheat (±2°) †',
+        'Game-Day 5° Shem HaMephorash Quinary in Exact 0°/60°/120° Harmonic to Natal Quinary †',
+        'Natal Sun in Martial Egyptian 10° Decan (Chaldean Face of Mars)',
+        'Rokuyō Senbu (先負) Afternoon/Evening Victory Game Day',
+        'Game-Day Solar 10° Decan in Exact 120° Trine (±12 Decans)',
+        'Apparent Geocentric Mercury Retrograde (Quarterbacks)',
+        'Approaching / Exact Saturn Return (Age 27–32, 0° ± 18°) †',
+        'Kshipra Swift Athletic Lunar Mansion (Ashwini, Pushya, or Hasta) †',
+        'Game-Day Moon Conjunct Malefic Fixed Star Algol or Scheat (±2.5°)',
+      ];
+      for (const expected of expectedForestLabels) {
+        assert.ok(
+          forestStrings.includes(expected),
+          `system_forest_plot.svg missing expected full label: ${expected}`
+        );
+      }
+      const truncatedForestLabels = [
+        'Natal Sun or Mars Conjunct Malefic Fixed Star Algol †',
+        'Game-Day 5° Shem HaMephorash Quinary in Exact 0°/60° †',
+        'Natal Sun in Martial Egyptian 10° Decan (Chaldean Fa',
+        'Game-Day Solar 10° Decan in Exact 120° Trine (±12 De',
+        'Apparent Geocentric Mercury Retrograde (Quarterbacks',
+        'Approaching / Exact Saturn Return (Age 27–32, 0° ± 1 †',
+        'Kshipra Swift Athletic Lunar Mansion (Ashwini, Pushy †',
+        'Game-Day Moon Conjunct Malefic Fixed Star Algol or S',
+      ];
+      for (const bad of truncatedForestLabels) {
+        assert.ok(
+          !forestStrings.includes(bad),
+          `system_forest_plot.svg still has truncated label: ${bad}`
+        );
+      }
+      for (const item of forestTexts) {
+        if (item.openTag.includes('x="28"') && item.openTag.includes('font-weight="600"')) {
+          assert.ok(item.fontSize !== null && item.fontSize >= 9.5, `Condition label font-size < 9.5: ${item.text}`);
+        }
+      }
+
+      const ancientXml = fs.readFileSync(path.join(clientRoot, 'docs/charts/ancient_mystical_systems.svg'), 'utf8');
+      const ancientTexts = extractSvgTexts(ancientXml);
+      const ancientStrings = ancientTexts.map((t) => t.text);
+
+      const expectedPanelBLabels = [
+        'Natal Sun or Mars Conjunct Malefic Fixed Star Algol or Scheat (±2°)',
+        'Game-Day 5° Shem HaMephorash Quinary in Exact 0°/60°/120° Harmonic to Natal Quinary',
+        'Natal Sun in Martial Egyptian 10° Decan (Chaldean Face of Mars)',
+        'Rokuyō Senbu (先負) Afternoon/Evening Victory Game Day',
+        'Game-Day Solar 10° Decan in Exact 120° Trine (±12 Decans)',
+        'Xuan Kong Period 8 Stadium (Opened 2004-2023)',
+        'Xuan Kong Period 6/7 Stadium (Opened <= 2003)',
+        'Apparent Geocentric Mercury Retrograde (Quarterbacks)',
+        'Approaching / Exact Saturn Return (Age 27–32, 0° ± 18°)',
+        'Kshipra Swift Athletic Lunar Mansion (Ashwini, Pushya, or Hasta)',
+        'Game-Day Moon Conjunct Malefic Fixed Star Algol or Scheat (±2.5°)',
+      ];
+      for (const expected of expectedPanelBLabels) {
+        assert.ok(
+          ancientStrings.includes(expected),
+          `ancient_mystical_systems.svg Panel B missing expected full label: ${expected}`
+        );
+      }
+      const truncatedPanelBLabels = [
+        'Natal Sun or Mars Conjunct Malefic Fix',
+        'Game-Day 5° Shem HaMephorash Quinary i',
+        'Natal Sun in Martial Egyptian 10° Deca',
+        'Rokuyō Senbu (先負) Afternoon/Evening Vi',
+        'Game-Day Solar 10° Decan in Exact 120°',
+        'Xuan Kong Period 8 Stadium (Opened 200',
+        'Xuan Kong Period 6/7 Stadium (Opened <',
+        'Apparent Geocentric Mercury Retrograde',
+        'Approaching / Exact Saturn Return (Age',
+        'Kshipra Swift Athletic Lunar Mansion (',
+        'Game-Day Moon Conjunct Malefic Fixed S',
+      ];
+      for (const bad of truncatedPanelBLabels) {
+        assert.ok(
+          !ancientStrings.includes(bad),
+          `ancient_mystical_systems.svg Panel B still has truncated label: ${bad}`
+        );
+      }
+      for (const item of ancientTexts) {
+        if (item.openTag.includes('x="478"') && !item.openTag.includes('#64748b') && !item.openTag.includes('#475569')) {
+          assert.ok(item.fontSize !== null && item.fontSize >= 9.5, `Panel B condition label font-size < 9.5: ${item.text}`);
+        }
+      }
+    });
+  });
 });

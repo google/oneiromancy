@@ -1,156 +1,156 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 475" width="980" height="475" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
-<rect x="0" y="0" width="980" height="475" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 491" width="980" height="491" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+<rect x="0" y="0" width="980" height="491" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <text x="28" y="35" font-size="18" font-weight="700" fill="#0f172a">4×4 Western Classical Elemental Interaction Matrices (Sleeper Point Differential Δ)</text>
-<text x="28" y="56" font-size="12.5" fill="#475569">Values show Empirical Bayes Shrunk ΔPts (top), Raw Pos-Adjusted ΔPts &amp; Sample Size n (bottom) • Teal = Beats Sleeper Projection • Rose = Trails Projection</text>
-<text x="272" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">A. Team Dominant Offense vs. Opponent Offense</text>
-<text x="272" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Opponent Offense Element →</text>
-<text x="34" y="256" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" transform="rotate(-90 34 256)">My Team Offense Element</text>
-<text x="134" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Fire</text>
-<text x="226" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Earth</text>
-<text x="318" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Air</text>
-<text x="410" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Water</text>
-<text x="80" y="158" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Fire</text>
-<rect x="90" y="122" width="88" height="64" rx="6" fill="rgb(239,161,180)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="134" y="147" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.14</text>
-<text x="134" y="164" text-anchor="middle" font-size="10" fill="#475569">raw -0.16</text>
-<text x="134" y="178" text-anchor="middle" font-size="9.5" fill="#475569">n=2929 (t=-1.0)</text>
-<rect x="182" y="122" width="88" height="64" rx="6" fill="rgb(173,217,215)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="226" y="147" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.11</text>
-<text x="226" y="164" text-anchor="middle" font-size="10" fill="#475569">raw +0.13</text>
-<text x="226" y="178" text-anchor="middle" font-size="9.5" fill="#475569">n=2408 (t=+0.7)</text>
-<rect x="274" y="122" width="88" height="64" rx="6" fill="rgb(234,114,141)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="318" y="147" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff">-0.22</text>
-<text x="318" y="164" text-anchor="middle" font-size="10" fill="#f1f5f9">raw -0.25</text>
-<text x="318" y="178" text-anchor="middle" font-size="9.5" fill="#f1f5f9">n=2297 (t=-1.5)</text>
-<rect x="366" y="122" width="88" height="64" rx="6" fill="rgb(167,215,212)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="410" y="147" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.12</text>
-<text x="410" y="164" text-anchor="middle" font-size="10" fill="#475569">raw +0.14</text>
-<text x="410" y="178" text-anchor="middle" font-size="9.5" fill="#475569">n=2484 (t=+0.8)</text>
-<text x="80" y="226" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Earth</text>
-<rect x="90" y="190" width="88" height="64" rx="6" fill="rgb(179,220,218)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="134" y="215" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.11</text>
-<text x="134" y="232" text-anchor="middle" font-size="10" fill="#475569">raw +0.12</text>
-<text x="134" y="246" text-anchor="middle" font-size="9.5" fill="#475569">n=2407 (t=+0.7)</text>
-<rect x="182" y="190" width="88" height="64" rx="6" fill="rgb(243,198,210)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="226" y="215" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.08</text>
-<text x="226" y="232" text-anchor="middle" font-size="10" fill="#475569">raw -0.10</text>
-<text x="226" y="246" text-anchor="middle" font-size="9.5" fill="#475569">n=1639 (t=-0.5)</text>
-<rect x="274" y="190" width="88" height="64" rx="6" fill="rgb(233,107,136)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="318" y="215" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff">-0.23</text>
-<text x="318" y="232" text-anchor="middle" font-size="10" fill="#f1f5f9">raw -0.27</text>
-<text x="318" y="246" text-anchor="middle" font-size="9.5" fill="#f1f5f9">n=1480 (t=-1.2)</text>
-<rect x="366" y="190" width="88" height="64" rx="6" fill="rgb(241,187,201)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="410" y="215" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.10</text>
-<text x="410" y="232" text-anchor="middle" font-size="10" fill="#475569">raw -0.12</text>
-<text x="410" y="246" text-anchor="middle" font-size="9.5" fill="#475569">n=1848 (t=-0.6)</text>
-<text x="80" y="294" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Air</text>
-<rect x="90" y="258" width="88" height="64" rx="6" fill="rgb(242,197,209)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="134" y="283" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.09</text>
-<text x="134" y="300" text-anchor="middle" font-size="10" fill="#475569">raw -0.10</text>
-<text x="134" y="314" text-anchor="middle" font-size="9.5" fill="#475569">n=2200 (t=-0.6)</text>
-<rect x="182" y="258" width="88" height="64" rx="6" fill="rgb(240,176,191)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="226" y="283" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.12</text>
-<text x="226" y="300" text-anchor="middle" font-size="10" fill="#475569">raw -0.14</text>
-<text x="226" y="314" text-anchor="middle" font-size="9.5" fill="#475569">n=1436 (t=-0.7)</text>
-<rect x="274" y="258" width="88" height="64" rx="6" fill="rgb(210,234,233)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="318" y="283" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.06</text>
-<text x="318" y="300" text-anchor="middle" font-size="10" fill="#475569">raw +0.07</text>
-<text x="318" y="314" text-anchor="middle" font-size="9.5" fill="#475569">n=1426 (t=+0.3)</text>
-<rect x="366" y="258" width="88" height="64" rx="6" fill="rgb(229,242,243)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="410" y="283" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.03</text>
-<text x="410" y="300" text-anchor="middle" font-size="10" fill="#475569">raw +0.03</text>
-<text x="410" y="314" text-anchor="middle" font-size="9.5" fill="#475569">n=1528 (t=+0.2)</text>
-<text x="80" y="362" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Water</text>
-<rect x="90" y="326" width="88" height="64" rx="6" fill="rgb(23,152,141)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="134" y="351" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff">+0.34</text>
-<text x="134" y="368" text-anchor="middle" font-size="10" fill="#f1f5f9">raw +0.38</text>
-<text x="134" y="382" text-anchor="middle" font-size="9.5" fill="#f1f5f9">n=2482 (t=+2.2)</text>
-<rect x="182" y="326" width="88" height="64" rx="6" fill="rgb(117,193,187)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="226" y="351" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.20</text>
-<text x="226" y="368" text-anchor="middle" font-size="10" fill="#475569">raw +0.23</text>
-<text x="226" y="382" text-anchor="middle" font-size="9.5" fill="#475569">n=1847 (t=+1.2)</text>
-<rect x="274" y="326" width="88" height="64" rx="6" fill="rgb(124,196,191)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="318" y="351" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.19</text>
-<text x="318" y="368" text-anchor="middle" font-size="10" fill="#475569">raw +0.22</text>
-<text x="318" y="382" text-anchor="middle" font-size="9.5" fill="#475569">n=1591 (t=+1.1)</text>
-<rect x="366" y="326" width="88" height="64" rx="6" fill="rgb(229,65,101)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="410" y="351" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff">-0.30</text>
-<text x="410" y="368" text-anchor="middle" font-size="10" fill="#f1f5f9">raw -0.35</text>
-<text x="410" y="382" text-anchor="middle" font-size="9.5" fill="#f1f5f9">n=1565 (t=-1.6)</text>
-<text x="740" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">B. Starting QB Element vs. WR/TE Receiver Element</text>
-<text x="740" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">WR / TE Natal Element →</text>
-<text x="502" y="256" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" transform="rotate(-90 502 256)">Starting QB Natal Element</text>
-<text x="602" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Fire</text>
-<text x="694" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Earth</text>
-<text x="786" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Air</text>
-<text x="878" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Water</text>
-<text x="548" y="158" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Fire</text>
-<rect x="558" y="122" width="88" height="64" rx="6" fill="rgb(236,137,160)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="602" y="147" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.18</text>
-<text x="602" y="164" text-anchor="middle" font-size="10" fill="#475569">raw -0.22</text>
-<text x="602" y="178" text-anchor="middle" font-size="9.5" fill="#475569">n=1369 (t=-1.0)</text>
-<rect x="650" y="122" width="88" height="64" rx="6" fill="rgb(220,238,238)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="694" y="147" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.04</text>
-<text x="694" y="164" text-anchor="middle" font-size="10" fill="#475569">raw +0.05</text>
-<text x="694" y="178" text-anchor="middle" font-size="9.5" fill="#475569">n=1081 (t=+0.2)</text>
-<rect x="742" y="122" width="88" height="64" rx="6" fill="rgb(241,181,195)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="786" y="147" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.11</text>
-<text x="786" y="164" text-anchor="middle" font-size="10" fill="#475569">raw -0.14</text>
-<text x="786" y="178" text-anchor="middle" font-size="9.5" fill="#475569">n=1020 (t=-0.6)</text>
-<rect x="834" y="122" width="88" height="64" rx="6" fill="rgb(81,178,170)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="878" y="147" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff">+0.26</text>
-<text x="878" y="164" text-anchor="middle" font-size="10" fill="#f1f5f9">raw +0.29</text>
-<text x="878" y="178" text-anchor="middle" font-size="9.5" fill="#f1f5f9">n=1610 (t=+1.6)</text>
-<text x="548" y="226" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Earth</text>
-<rect x="558" y="190" width="88" height="64" rx="6" fill="rgb(129,198,193)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="602" y="215" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.18</text>
-<text x="602" y="232" text-anchor="middle" font-size="10" fill="#475569">raw +0.23</text>
-<text x="602" y="246" text-anchor="middle" font-size="9.5" fill="#475569">n=993 (t=+1.0)</text>
-<rect x="650" y="190" width="88" height="64" rx="6" fill="rgb(234,113,141)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="694" y="215" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff">-0.22</text>
-<text x="694" y="232" text-anchor="middle" font-size="10" fill="#f1f5f9">raw -0.28</text>
-<text x="694" y="246" text-anchor="middle" font-size="9.5" fill="#f1f5f9">n=969 (t=-1.3)</text>
-<rect x="742" y="190" width="88" height="64" rx="6" fill="rgb(231,88,120)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="786" y="215" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff">-0.26</text>
-<text x="786" y="232" text-anchor="middle" font-size="10" fill="#f1f5f9">raw -0.33</text>
-<text x="786" y="246" text-anchor="middle" font-size="9.5" fill="#f1f5f9">n=937 (t=-1.4)</text>
-<rect x="834" y="190" width="88" height="64" rx="6" fill="rgb(110,190,184)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="878" y="215" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.21</text>
-<text x="878" y="232" text-anchor="middle" font-size="10" fill="#475569">raw +0.28</text>
-<text x="878" y="246" text-anchor="middle" font-size="9.5" fill="#475569">n=731 (t=+1.0)</text>
-<text x="548" y="294" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Air</text>
-<rect x="558" y="258" width="88" height="64" rx="6" fill="rgb(240,171,187)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="602" y="283" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.13</text>
-<text x="602" y="300" text-anchor="middle" font-size="10" fill="#475569">raw -0.16</text>
-<text x="602" y="314" text-anchor="middle" font-size="9.5" fill="#475569">n=935 (t=-0.7)</text>
-<rect x="650" y="258" width="88" height="64" rx="6" fill="rgb(215,236,236)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="694" y="283" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.05</text>
-<text x="694" y="300" text-anchor="middle" font-size="10" fill="#475569">raw +0.06</text>
-<text x="694" y="314" text-anchor="middle" font-size="9.5" fill="#475569">n=904 (t=+0.3)</text>
-<rect x="742" y="258" width="88" height="64" rx="6" fill="rgb(205,231,231)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="786" y="283" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.07</text>
-<text x="786" y="300" text-anchor="middle" font-size="10" fill="#475569">raw +0.08</text>
-<text x="786" y="314" text-anchor="middle" font-size="9.5" fill="#475569">n=951 (t=+0.3)</text>
-<rect x="834" y="258" width="88" height="64" rx="6" fill="rgb(216,236,236)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="878" y="283" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.05</text>
-<text x="878" y="300" text-anchor="middle" font-size="10" fill="#475569">raw +0.06</text>
-<text x="878" y="314" text-anchor="middle" font-size="9.5" fill="#475569">n=1119 (t=+0.3)</text>
-<text x="548" y="362" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Water</text>
-<rect x="558" y="326" width="88" height="64" rx="6" fill="rgb(117,193,187)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="602" y="351" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.20</text>
-<text x="602" y="368" text-anchor="middle" font-size="10" fill="#475569">raw +0.27</text>
-<text x="602" y="382" text-anchor="middle" font-size="9.5" fill="#475569">n=744 (t=+1.0)</text>
-<rect x="650" y="326" width="88" height="64" rx="6" fill="rgb(148,207,203)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="694" y="351" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.15</text>
-<text x="694" y="368" text-anchor="middle" font-size="10" fill="#475569">raw +0.21</text>
-<text x="694" y="382" text-anchor="middle" font-size="9.5" fill="#475569">n=643 (t=+0.8)</text>
-<rect x="742" y="326" width="88" height="64" rx="6" fill="rgb(234,112,139)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="786" y="351" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff">-0.23</text>
-<text x="786" y="368" text-anchor="middle" font-size="10" fill="#f1f5f9">raw -0.34</text>
-<text x="786" y="382" text-anchor="middle" font-size="9.5" fill="#f1f5f9">n=477 (t=-1.0)</text>
-<rect x="834" y="326" width="88" height="64" rx="6" fill="rgb(238,156,175)" stroke="#cbd5e1" stroke-width="1"/>
-<text x="878" y="351" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.15</text>
-<text x="878" y="368" text-anchor="middle" font-size="10" fill="#475569">raw -0.21</text>
-<text x="878" y="382" text-anchor="middle" font-size="9.5" fill="#475569">n=699 (t=-0.8)</text>
-<text x="28" y="459" font-size="11" fill="#64748b">Note: Water Offense vs. Fire Offense (+0.34 EB / +0.38 raw pts, t_cl = +2.22) leads Panel A, while Water vs. Water (−0.30 EB / −0.35 raw pts) ranks lowest.</text>
+<text x="28" y="56" font-size="12.5" fill="#475569"><tspan x="28">Values show Empirical Bayes Shrunk ΔPts (top), Raw Pos-Adjusted ΔPts &amp; Sample Size n (bottom)</tspan> <tspan x="28" dy="16">Teal = Beats Sleeper Projection • Rose = Trails Projection</tspan></text>
+<text x="272" y="100" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">A. Team Dominant Offense vs. Opponent Offense</text>
+<text x="272" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Opponent Offense Element →</text>
+<text x="34" y="278" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" transform="rotate(-90 34 278)">My Team Offense Element</text>
+<text x="134" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Fire</text>
+<text x="226" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Earth</text>
+<text x="318" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Air</text>
+<text x="410" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Water</text>
+<text x="80" y="180" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Fire</text>
+<rect x="90" y="144" width="88" height="64" rx="6" fill="rgb(239,161,180)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="134" y="169" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.14</text>
+<text x="134" y="186" text-anchor="middle" font-size="10" fill="#1e293b">raw -0.16</text>
+<text x="134" y="200" text-anchor="middle" font-size="9.5" fill="#1e293b">n=2929 (t=-1.0)</text>
+<rect x="182" y="144" width="88" height="64" rx="6" fill="rgb(173,217,215)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="226" y="169" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.11</text>
+<text x="226" y="186" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.13</text>
+<text x="226" y="200" text-anchor="middle" font-size="9.5" fill="#1e293b">n=2408 (t=+0.7)</text>
+<rect x="274" y="144" width="88" height="64" rx="6" fill="rgb(234,114,141)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="318" y="169" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.22</text>
+<text x="318" y="186" text-anchor="middle" font-size="10" fill="#0f172a">raw -0.25</text>
+<text x="318" y="200" text-anchor="middle" font-size="9.5" fill="#0f172a">n=2297 (t=-1.5)</text>
+<rect x="366" y="144" width="88" height="64" rx="6" fill="rgb(167,215,212)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="410" y="169" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.12</text>
+<text x="410" y="186" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.14</text>
+<text x="410" y="200" text-anchor="middle" font-size="9.5" fill="#1e293b">n=2484 (t=+0.8)</text>
+<text x="80" y="248" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Earth</text>
+<rect x="90" y="212" width="88" height="64" rx="6" fill="rgb(179,220,218)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="134" y="237" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.11</text>
+<text x="134" y="254" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.12</text>
+<text x="134" y="268" text-anchor="middle" font-size="9.5" fill="#1e293b">n=2407 (t=+0.7)</text>
+<rect x="182" y="212" width="88" height="64" rx="6" fill="rgb(243,198,210)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="226" y="237" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.08</text>
+<text x="226" y="254" text-anchor="middle" font-size="10" fill="#1e293b">raw -0.10</text>
+<text x="226" y="268" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1639 (t=-0.5)</text>
+<rect x="274" y="212" width="88" height="64" rx="6" fill="rgb(233,107,136)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="318" y="237" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.23</text>
+<text x="318" y="254" text-anchor="middle" font-size="10" fill="#0f172a">raw -0.27</text>
+<text x="318" y="268" text-anchor="middle" font-size="9.5" fill="#0f172a">n=1480 (t=-1.2)</text>
+<rect x="366" y="212" width="88" height="64" rx="6" fill="rgb(241,187,201)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="410" y="237" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.10</text>
+<text x="410" y="254" text-anchor="middle" font-size="10" fill="#1e293b">raw -0.12</text>
+<text x="410" y="268" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1848 (t=-0.6)</text>
+<text x="80" y="316" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Air</text>
+<rect x="90" y="280" width="88" height="64" rx="6" fill="rgb(242,197,209)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="134" y="305" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.09</text>
+<text x="134" y="322" text-anchor="middle" font-size="10" fill="#1e293b">raw -0.10</text>
+<text x="134" y="336" text-anchor="middle" font-size="9.5" fill="#1e293b">n=2200 (t=-0.6)</text>
+<rect x="182" y="280" width="88" height="64" rx="6" fill="rgb(240,176,191)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="226" y="305" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.12</text>
+<text x="226" y="322" text-anchor="middle" font-size="10" fill="#1e293b">raw -0.14</text>
+<text x="226" y="336" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1436 (t=-0.7)</text>
+<rect x="274" y="280" width="88" height="64" rx="6" fill="rgb(210,234,233)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="318" y="305" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.06</text>
+<text x="318" y="322" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.07</text>
+<text x="318" y="336" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1426 (t=+0.3)</text>
+<rect x="366" y="280" width="88" height="64" rx="6" fill="rgb(229,242,243)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="410" y="305" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.03</text>
+<text x="410" y="322" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.03</text>
+<text x="410" y="336" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1528 (t=+0.2)</text>
+<text x="80" y="384" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Water</text>
+<rect x="90" y="348" width="88" height="64" rx="6" fill="rgb(23,152,141)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="134" y="373" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#020617">+0.34</text>
+<text x="134" y="390" text-anchor="middle" font-size="10" fill="#020617">raw +0.38</text>
+<text x="134" y="404" text-anchor="middle" font-size="9.5" fill="#020617">n=2482 (t=+2.2)</text>
+<rect x="182" y="348" width="88" height="64" rx="6" fill="rgb(117,193,187)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="226" y="373" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.20</text>
+<text x="226" y="390" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.23</text>
+<text x="226" y="404" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1847 (t=+1.2)</text>
+<rect x="274" y="348" width="88" height="64" rx="6" fill="rgb(124,196,191)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="318" y="373" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.19</text>
+<text x="318" y="390" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.22</text>
+<text x="318" y="404" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1591 (t=+1.1)</text>
+<rect x="366" y="348" width="88" height="64" rx="6" fill="rgb(229,65,101)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="410" y="373" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#020617">-0.30</text>
+<text x="410" y="390" text-anchor="middle" font-size="10" fill="#020617">raw -0.35</text>
+<text x="410" y="404" text-anchor="middle" font-size="9.5" fill="#020617">n=1565 (t=-1.6)</text>
+<text x="740" y="100" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">B. Starting QB Element vs. WR/TE Receiver Element</text>
+<text x="740" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">WR / TE Natal Element →</text>
+<text x="502" y="278" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" transform="rotate(-90 502 278)">Starting QB Natal Element</text>
+<text x="602" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Fire</text>
+<text x="694" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Earth</text>
+<text x="786" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Air</text>
+<text x="878" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Water</text>
+<text x="548" y="180" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Fire</text>
+<rect x="558" y="144" width="88" height="64" rx="6" fill="rgb(236,137,160)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="602" y="169" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.18</text>
+<text x="602" y="186" text-anchor="middle" font-size="10" fill="#1e293b">raw -0.22</text>
+<text x="602" y="200" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1369 (t=-1.0)</text>
+<rect x="650" y="144" width="88" height="64" rx="6" fill="rgb(220,238,238)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="694" y="169" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.04</text>
+<text x="694" y="186" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.05</text>
+<text x="694" y="200" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1081 (t=+0.2)</text>
+<rect x="742" y="144" width="88" height="64" rx="6" fill="rgb(241,181,195)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="786" y="169" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.11</text>
+<text x="786" y="186" text-anchor="middle" font-size="10" fill="#1e293b">raw -0.14</text>
+<text x="786" y="200" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1020 (t=-0.6)</text>
+<rect x="834" y="144" width="88" height="64" rx="6" fill="rgb(81,178,170)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="878" y="169" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.26</text>
+<text x="878" y="186" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.29</text>
+<text x="878" y="200" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1610 (t=+1.6)</text>
+<text x="548" y="248" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Earth</text>
+<rect x="558" y="212" width="88" height="64" rx="6" fill="rgb(129,198,193)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="602" y="237" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.18</text>
+<text x="602" y="254" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.23</text>
+<text x="602" y="268" text-anchor="middle" font-size="9.5" fill="#1e293b">n=993 (t=+1.0)</text>
+<rect x="650" y="212" width="88" height="64" rx="6" fill="rgb(234,113,141)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="694" y="237" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.22</text>
+<text x="694" y="254" text-anchor="middle" font-size="10" fill="#0f172a">raw -0.28</text>
+<text x="694" y="268" text-anchor="middle" font-size="9.5" fill="#0f172a">n=969 (t=-1.3)</text>
+<rect x="742" y="212" width="88" height="64" rx="6" fill="rgb(231,88,120)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="786" y="237" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#020617">-0.26</text>
+<text x="786" y="254" text-anchor="middle" font-size="10" fill="#020617">raw -0.33</text>
+<text x="786" y="268" text-anchor="middle" font-size="9.5" fill="#020617">n=937 (t=-1.4)</text>
+<rect x="834" y="212" width="88" height="64" rx="6" fill="rgb(110,190,184)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="878" y="237" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.21</text>
+<text x="878" y="254" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.28</text>
+<text x="878" y="268" text-anchor="middle" font-size="9.5" fill="#1e293b">n=731 (t=+1.0)</text>
+<text x="548" y="316" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Air</text>
+<rect x="558" y="280" width="88" height="64" rx="6" fill="rgb(240,171,187)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="602" y="305" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.13</text>
+<text x="602" y="322" text-anchor="middle" font-size="10" fill="#1e293b">raw -0.16</text>
+<text x="602" y="336" text-anchor="middle" font-size="9.5" fill="#1e293b">n=935 (t=-0.7)</text>
+<rect x="650" y="280" width="88" height="64" rx="6" fill="rgb(215,236,236)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="694" y="305" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.05</text>
+<text x="694" y="322" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.06</text>
+<text x="694" y="336" text-anchor="middle" font-size="9.5" fill="#1e293b">n=904 (t=+0.3)</text>
+<rect x="742" y="280" width="88" height="64" rx="6" fill="rgb(205,231,231)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="786" y="305" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.07</text>
+<text x="786" y="322" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.08</text>
+<text x="786" y="336" text-anchor="middle" font-size="9.5" fill="#1e293b">n=951 (t=+0.3)</text>
+<rect x="834" y="280" width="88" height="64" rx="6" fill="rgb(216,236,236)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="878" y="305" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.05</text>
+<text x="878" y="322" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.06</text>
+<text x="878" y="336" text-anchor="middle" font-size="9.5" fill="#1e293b">n=1119 (t=+0.3)</text>
+<text x="548" y="384" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Water</text>
+<rect x="558" y="348" width="88" height="64" rx="6" fill="rgb(117,193,187)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="602" y="373" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.20</text>
+<text x="602" y="390" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.27</text>
+<text x="602" y="404" text-anchor="middle" font-size="9.5" fill="#1e293b">n=744 (t=+1.0)</text>
+<rect x="650" y="348" width="88" height="64" rx="6" fill="rgb(148,207,203)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="694" y="373" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">+0.15</text>
+<text x="694" y="390" text-anchor="middle" font-size="10" fill="#1e293b">raw +0.21</text>
+<text x="694" y="404" text-anchor="middle" font-size="9.5" fill="#1e293b">n=643 (t=+0.8)</text>
+<rect x="742" y="348" width="88" height="64" rx="6" fill="rgb(234,112,139)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="786" y="373" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.23</text>
+<text x="786" y="390" text-anchor="middle" font-size="10" fill="#0f172a">raw -0.34</text>
+<text x="786" y="404" text-anchor="middle" font-size="9.5" fill="#0f172a">n=477 (t=-1.0)</text>
+<rect x="834" y="348" width="88" height="64" rx="6" fill="rgb(238,156,175)" stroke="#cbd5e1" stroke-width="1"/>
+<text x="878" y="373" text-anchor="middle" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f172a">-0.15</text>
+<text x="878" y="390" text-anchor="middle" font-size="10" fill="#1e293b">raw -0.21</text>
+<text x="878" y="404" text-anchor="middle" font-size="9.5" fill="#1e293b">n=699 (t=-0.8)</text>
+<text x="28" y="475" font-size="11" fill="#64748b">Note: Water Offense vs. Fire Offense (+0.34 EB / +0.38 raw pts, t_cl = +2.22) leads Panel A, while Water vs. Water (−0.30 EB / −0.35 raw pts) ranks lowest.</text>
 </svg>
