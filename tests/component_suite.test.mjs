@@ -2533,7 +2533,7 @@ describe('Tier 8: React Component RTL Iteration & UI Suite', () => {
       const modalDialog = screen.getByRole('dialog');
       assert.ok(modalDialog, 'Must render modal dialog');
 
-      // Verify DOM ordering inside scrollable body (cl/1015913860): Astrocartography comes before roster-role-comparison
+      // Verify DOM ordering inside scrollable body: Astrocartography comes before roster-role-comparison
       const modalBox = modalDialog.querySelector('.max-w-xl') || modalDialog.children[0];
       const scrollBody = modalBox.querySelector('.overflow-y-auto') || modalBox;
       const children = Array.from(scrollBody.children || []);

@@ -19,7 +19,7 @@ import nextCoreWebVitals from 'eslint-config-next/core-web-vitals';
 const eslintConfig = [
   ...nextCoreWebVitals,
   {
-    // TODO(ohnoseano): Refactor legacy effect/ref patterns to re-enable React Compiler rules.
+    // Follow-up: Refactor legacy effect/ref patterns to re-enable React Compiler rules.
     rules: {
       'react-hooks/set-state-in-effect': 'off',
       'react-hooks/preserve-manual-memoization': 'off',

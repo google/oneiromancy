@@ -58,15 +58,8 @@ if (!isInheritedDistDir) {
 export function ensureCompiled() {
   if (!fs.existsSync(path.join(distDir, 'core', 'lib', 'sleeper.js'))) {
     fs.mkdirSync(distDir, { recursive: true });
-    const user = process.env.USER || 'default';
     const tscPaths = [
       path.join(clientRoot, 'node_modules/typescript/bin/tsc'),
-      ...(process.env.TEST_TMPDIR
-        ? [path.join(process.env.TEST_TMPDIR, 'node_modules/typescript/bin/tsc')]
-        : [
-            `/tmp/oneiromancy_runner_${user}/node_modules/typescript/bin/tsc`,
-            '/google/src/files/head/depot/google3/third_party/javascript/node_modules/typescript/v6_0_3/lib/tsc.js',
-          ]),
     ];
     const tscPath = tscPaths.find((p) => fs.existsSync(p));
     if (!tscPath) {
@@ -82,24 +75,7 @@ export function ensureCompiled() {
 ensureCompiled();
 
 function getFallbackPackageBases() {
-  const user = process.env.USER || process.env.LOGNAME || 'default';
-  const bases = [path.resolve(clientRoot, 'package.json')];
-  if (process.env.TEST_TMPDIR) {
-    const resolvedTmp = path.resolve(process.env.TEST_TMPDIR);
-    bases.push(path.join(resolvedTmp, 'package.json'));
-    if (process.env.ONEIROMANCY_SANDBOX_DIR) {
-      const resolvedSandbox = path.resolve(process.env.ONEIROMANCY_SANDBOX_DIR);
-      if (resolvedSandbox === resolvedTmp || resolvedSandbox.startsWith(resolvedTmp + path.sep)) {
-        bases.push(path.join(resolvedSandbox, 'package.json'));
-      }
-    }
-    return bases;
-  }
-  if (process.env.ONEIROMANCY_SANDBOX_DIR) {
-    bases.push(path.join(process.env.ONEIROMANCY_SANDBOX_DIR, 'package.json'));
-  }
-  bases.push(`/tmp/oneiromancy_runner_${user}/package.json`);
-  return bases;
+  return [path.resolve(clientRoot, 'package.json')];
 }
 
 function findPath(basePath) {

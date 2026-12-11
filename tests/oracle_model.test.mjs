@@ -19,7 +19,7 @@
  *
  * Covers the scoring model introduced in the 2026-10-10 UX rework
  * (Stats / Stars / Oracle), the empirical backtest defaults, and the rules every
- * recommendation must follow (see changes/AGENT_UX_GUIDELINES.md).
+ * recommendation must follow.
  */
 
 import { register } from 'node:module';

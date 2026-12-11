@@ -320,13 +320,50 @@ describe('Tier 0: Architectural Invariants & Leakage Verification', () => {
 
   // 7. Invariant: Next.js Configuration Integrity (Top-level allowedDevOrigins)
   describe('Invariant 7: Next.js Configuration Integrity', () => {
-    it('7.1 next.config.mjs must expose allowedDevOrigins at top level', async () => {
-      const configModule = await import('../next.config.mjs');
-      const config = configModule.default || configModule;
-      assert.ok(Array.isArray(config.allowedDevOrigins), 'allowedDevOrigins must be an array at top level');
-      assert.ok(config.allowedDevOrigins.includes('*.googlers.com'), 'allowedDevOrigins must include *.googlers.com');
-      assert.ok(config.allowedDevOrigins.includes('*.corp.google.com'), 'allowedDevOrigins must include *.corp.google.com');
-      assert.equal(config.experimental?.allowedDevOrigins, undefined, 'allowedDevOrigins must not be under experimental');
+    it('7.1 next.config.mjs must expose allowedDevOrigins at top level and parse ONEIROMANCY_ALLOWED_DEV_ORIGINS', async () => {
+      const prevAllowedDevOrigins = process.env.ONEIROMANCY_ALLOWED_DEV_ORIGINS;
+      try {
+        delete process.env.ONEIROMANCY_ALLOWED_DEV_ORIGINS;
+        const defaultConfigModule = await import('../next.config.mjs?allowed_origins_default=1');
+        const defaultConfig = defaultConfigModule.default || defaultConfigModule;
+        assert.ok(Array.isArray(defaultConfig.allowedDevOrigins), 'allowedDevOrigins must be an array at top level');
+        assert.equal(defaultConfig.experimental?.allowedDevOrigins, undefined, 'allowedDevOrigins must not be under experimental');
+        assert.deepEqual(
+          defaultConfig.allowedDevOrigins,
+          ['localhost', '127.0.0.1'],
+          'allowedDevOrigins must default to localhost and 127.0.0.1 when ONEIROMANCY_ALLOWED_DEV_ORIGINS is unset'
+        );
+
+        process.env.ONEIROMANCY_ALLOWED_DEV_ORIGINS = ' *.example.test , , app.example.test ';
+        const customConfigModule = await import('../next.config.mjs?allowed_origins_test=1');
+        const customConfig = customConfigModule.default || customConfigModule;
+        assert.ok(Array.isArray(customConfig.allowedDevOrigins), 'allowedDevOrigins must be an array when env override is set');
+        assert.equal(customConfig.experimental?.allowedDevOrigins, undefined, 'allowedDevOrigins must not be under experimental');
+        assert.deepEqual(
+          customConfig.allowedDevOrigins,
+          ['localhost', '127.0.0.1', '*.example.test', 'app.example.test'],
+          'allowedDevOrigins must include all four expected entries without blanks'
+        );
+        assert.ok(
+          customConfig.allowedDevOrigins.every((origin) => origin.length > 0 && origin === origin.trim()),
+          'allowedDevOrigins entries must be trimmed and non-empty'
+        );
+
+        process.env.ONEIROMANCY_ALLOWED_DEV_ORIGINS = 'localhost, *.example.test, localhost, 127.0.0.1';
+        const dedupedConfigModule = await import('../next.config.mjs?allowed_origins_dedup=1');
+        const dedupedConfig = dedupedConfigModule.default || dedupedConfigModule;
+        assert.deepEqual(
+          dedupedConfig.allowedDevOrigins,
+          ['localhost', '127.0.0.1', '*.example.test'],
+          'allowedDevOrigins must deduplicate repeated origins'
+        );
+      } finally {
+        if (prevAllowedDevOrigins === undefined) {
+          delete process.env.ONEIROMANCY_ALLOWED_DEV_ORIGINS;
+        } else {
+          process.env.ONEIROMANCY_ALLOWED_DEV_ORIGINS = prevAllowedDevOrigins;
+        }
+      }
     });
   });
 

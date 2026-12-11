@@ -17,7 +17,7 @@
 
 /**
  * Oneiromancy - Canonical TypeScript Interfaces
- * Authoritative schema matching survey_data_spec.md Section 2 and PROJECT.md.
+ * Authoritative schema for draft state, player scoring, and oracle recommendations.
  */
 
 // ============================================================================

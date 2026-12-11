@@ -18,6 +18,12 @@
 const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const basePath = rawBasePath.replace(/\/+$/, '');
 
+const extraAllowedDevOrigins = (process.env.ONEIROMANCY_ALLOWED_DEV_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter((origin) => origin.length > 0);
+const allowedDevOrigins = Array.from(new Set(['localhost', '127.0.0.1', ...extraAllowedDevOrigins]));
+
 const nextConfig = {
   output: 'export',
   trailingSlash: true,
@@ -29,15 +35,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  allowedDevOrigins: [
-    '*.proxy.googlers.com',
-    '*.c.googlers.com',
-    '*.googlers.com',
-    '*.corp.google.com',
-    '*.googleplex.com',
-    'localhost',
-    '127.0.0.1',
-  ],
+  allowedDevOrigins,
 };
 
 export default nextConfig;
